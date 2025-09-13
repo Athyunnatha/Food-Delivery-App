@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happie's Food Point</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🍔 Happie's Food Point</h1>
+    <nav>
+      <a href="#starters">Starters</a>
+      <a href="#main">Main Course</a>
+      <a href="#desserts">Desserts</a>
+      <a href="#drinks">Drinks</a>
+    </nav>
+    <div id="cart-btn">
+      🛒 Cart <span id="cart-count">0</span>
+    </div>
+  </header>
+
+  <!-- Menu Section -->
+  <main>
+    <section id="starters">
+      <h2>Starters</h2>
+      <div class="menu-items">
+        <div class="item">
+          <img src="images/springrolls.jpg" alt="Spring Rolls">
+          <h3>Veg Spring Rolls</h3>
+          <p>₹120</p>
+          <button onclick="addToCart('Veg Spring Rolls',120)">Add to Cart</button>
+        </div>
+        <div class="item">
+          <img src="images/soup.jpg" alt="Soup">
+          <h3>Sweet Corn Soup</h3>
+          <p>₹90</p>
+          <button onclick="addToCart('Sweet Corn Soup',90)">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="main">
+      <h2>Main Course</h2>
+      <div class="menu-items">
+        <div class="item">
+          <img src="images/pizza.jpg" alt="Pizza">
+          <h3>Cheese Pizza</h3>
+          <p>₹250</p>
+          <button onclick="addToCart('Cheese Pizza',250)">Add to Cart</button>
+        </div>
+        <div class="item">
+          <img src="images/burger.jpg" alt="Burger">
+          <h3>Chicken Burger</h3>
+          <p>₹180</p>
+          <button onclick="addToCart('Chicken Burger',180)">Add to Cart</button>
+        </div>
+        <div class="item">
+          <img src="images/biryani.jpg" alt="Biryani">
+          <h3>Hyderabadi Biryani</h3>
+          <p>₹300</p>
+          <button onclick="addToCart('Hyderabadi Biryani',300)">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="desserts">
+      <h2>Desserts</h2>
+      <div class="menu-items">
+        <div class="item">
+          <img src="images/icecream.jpg" alt="Ice Cream">
+          <h3>Chocolate Ice Cream</h3>
+          <p>₹100</p>
+          <button onclick="addToCart('Chocolate Ice Cream',100)">Add to Cart</button>
+        </div>
+        <div class="item">
+          <img src="images/cake.jpg" alt="Cake">
+          <h3>Red Velvet Cake</h3>
+          <p>₹150</p>
+          <button onclick="addToCart('Red Velvet Cake',150)">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="drinks">
+      <h2>Drinks</h2>
+      <div class="menu-items">
+        <div class="item">
+          <img src="images/coffee.jpg" alt="Coffee">
+          <h3>Cappuccino</h3>
+          <p>₹120</p>
+          <button onclick="addToCart('Cappuccino',120)">Add to Cart</button>
+        </div>
+        <div class="item">
+          <img src="images/juice.jpg" alt="Juice">
+          <h3>Fresh Orange Juice</h3>
+          <p>₹80</p>
+          <button onclick="addToCart('Fresh Orange Juice',80)">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeCart()">&times;</span>
+      <h2>Your Cart</h2>
+      <ul id="cart-list"></ul>
+      <p id="total"></p>
+      <button onclick="goToAddress()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Address Modal -->
+  <div id="address-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeAddress()">&times;</span>
+      <h2>Delivery Address</h2>
+      <form id="address-form" onsubmit="saveAddress(event)">
+        <label>Full Name</label>
+        <input type="text" required>
+        <label>Phone Number</label>
+        <input type="tel" required maxlength="10">
+        <label>Delivery Address</label>
+        <textarea required></textarea>
+        <button type="submit">Continue to Payment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="payment-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closePayment()">&times;</span>
+      <h2>Payment</h2>
+      <form id="payment-form" onsubmit="makePayment(event)">
+        <label><input type="radio" name="payment" value="Card" required> Credit/Debit Card</label><br>
+        <label><input type="radio" name="payment" value="UPI"> UPI Payment</label><br>
+        <label><input type="radio" name="payment" value="COD"> Cash on Delivery</label><br><br>
+        <button type="submit">Confirm Payment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Happie's Food Point | Made with ❤️ for food lovers</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
